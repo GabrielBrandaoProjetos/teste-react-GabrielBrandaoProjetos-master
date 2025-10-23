@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: #2F2E41;
+  --foreground: #ffffff;
+  --color-button-blue: #009EDD;
+  --color-button-blue-hover: #027fb1;
+  --color-button-green: #039B00;
+  --color-button-green-hover: #028600;
+  --color-text-primary: #2F2E41;
+  --color-text-secondary: #999999;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-open-sans);
+  --color-button-blue: var(--color-button-blue);
+  --color-button-blue-hover: var(--color-button-blue-hover);
+  --color-button-green: var(--color-button-green);
+  --color-button-green-hover: var(--color-button-green-hover);
+  --color-primary: var(--color-text-primary);
+  --color-secondary: var(--color-text-secondary);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
