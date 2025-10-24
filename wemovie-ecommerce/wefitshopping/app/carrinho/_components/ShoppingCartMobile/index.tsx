@@ -1,5 +1,4 @@
 import { ShoppingCartMobileItem } from "./ShoppingCartItem";
-
 import { ShoppingCartFooter } from "../ShoppingCartFooter";
 import { useShoppingCartContext } from "@/contexts/ShoppingCartContext";
 import { EmptyMovies } from "@/app/_components/EmptyMovies";
@@ -11,7 +10,7 @@ export function ShoppingCartMobile() {
       {shoppingCart.length ? (
         <>
           {shoppingCart?.map((item, index) => (
-            <ShoppingCartMobileItem item={item} index={index} />
+            <ShoppingCartMobileItem key={item.id} item={item} index={index} />
           ))}
           <ShoppingCartFooter />
         </>

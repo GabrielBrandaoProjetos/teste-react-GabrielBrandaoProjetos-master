@@ -9,7 +9,7 @@ interface ShoppingCartProps extends Movie {
 interface ShoppingCartContextType {
   shoppingCart: ShoppingCartProps[];
   handleAddToCart: (item: Movie) => void;
-  handleAdd: (item: Movie, index: number) => void;
+  handleAdd: (index: number) => void;
   handleSubtract: (item: Movie, index: number) => void;
   qtdProducts: number;
   getQtdProduct: (id: number) => number;
@@ -33,7 +33,7 @@ export default function ShoppingCartContextProvider({
     );
 
     if (indexProd > -1) {
-      handleAdd(item, indexProd);
+      handleAdd(indexProd);
     }
     if (indexProd == -1) {
       setShoppingCart((prevCart) => [...prevCart, { ...item, count: 1 }]);
@@ -46,14 +46,14 @@ export default function ShoppingCartContextProvider({
     setShoppingCart((prevCart) => prevCart.filter((item) => item.id != id));
   };
 
-  const handleAdd = (item: Movie, index: number) => {
+  const handleAdd = (index: number) => {
     const newCart = [...shoppingCart];
     newCart[index].count += 1;
     setShoppingCart(newCart);
   };
 
   const handleSubtract = (item: Movie, index: number) => {
-    const newCart = [...shoppingCart];
+    const newCart = JSON.parse(JSON.stringify(shoppingCart));
     newCart[index].count -= 1;
 
     if (newCart[index].count == 0) {

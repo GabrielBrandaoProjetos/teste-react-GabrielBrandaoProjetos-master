@@ -18,13 +18,10 @@ export function IconButton({
 }: ButtonProps) {
   return (
     <button
-      className={classNames(
-        "bg-transparent hover:bg-button-blue-hover cursor-pointer",
-        {
-          "p-0": disablePadding,
-          "p-2": !disablePadding,
-        }
-      )}
+      className={classNames("bg-transparent cursor-pointer", {
+        "p-0": disablePadding,
+        "p-2": !disablePadding,
+      })}
       {...rest}
     >
       {Icon && <Icon color={color} size={size} />}
